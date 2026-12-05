@@ -249,6 +249,10 @@ vi mmx.yml
 
 ## 维护者：如何发布新版本的 ppmmx 二进制
 
+`v1.19.1rc104` 新增 HLS 短地址 `/{appId}/{streamName}/{codec}.m3u8`（`h264` 或 `hevc`）。
+旧 `/{codec}/index.m3u8` 仍然可用，WHEP 的 `/{codec}/whep` 和 FLV 的 `/{codec}.flv` 不变。
+HLS 短地址适用于已启用 HLS 的节点，并保留原始查询参数。
+
 ppmmx 二进制**不再提交进这个仓库**，而是发布成这个公开仓库的 **GitHub Release**：
 `Dockerfile` 在构建镜像时从 `releases/latest/download/mmx-linux-amd64` 下载，并用同一个 Release 里的
 `mmx-linux-amd64.sha256` 校验。这样仓库不会随版本越涨越大，Release 里也**只保留最新版本**
