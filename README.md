@@ -253,6 +253,10 @@ vi mmx.yml
 旧 `/{codec}/index.m3u8` 仍然可用，WHEP 的 `/{codec}/whep` 和 FLV 的 `/{codec}.flv` 不变。
 HLS 短地址适用于已启用 HLS 的节点，并保留原始查询参数。
 
+`v1.19.1rc106` 也支持普通 RTMP/RTSP 单轨推流的 `/{appId}/{streamName}.m3u8`，与
+`/{appId}/{streamName}.flv` 的命名一致，不需要 `/h264` 或 `/hevc`。普通 Origin 可接受单 AAC
+音轨，节点间按原音轨转发；Edge 上的 AAC-only 流走 HLS/HTTP-FLV，不转码为 Opus。
+
 ppmmx 二进制**不再提交进这个仓库**，而是发布成这个公开仓库的 **GitHub Release**：
 `Dockerfile` 在构建镜像时从 `releases/latest/download/mmx-linux-amd64` 下载，并用同一个 Release 里的
 `mmx-linux-amd64.sha256` 校验。这样仓库不会随版本越涨越大，Release 里也**只保留最新版本**
